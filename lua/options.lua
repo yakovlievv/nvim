@@ -93,7 +93,10 @@ opt.pumblend = 10 -- slight transparency on completion popup
 
 local icons = require("utils.icons")
 vim.diagnostic.config({
-	virtual_text = true, -- show messages inline
+	-- virtual lines (current line) on by default, virtual text off; toggle each
+	-- independently: <leader>ux (text), <leader>uX (lines)
+	virtual_text = false,
+	virtual_lines = { current_line = true },
 	signs = {
 		text = {
 

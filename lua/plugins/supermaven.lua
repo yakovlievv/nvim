@@ -20,7 +20,13 @@ return {
 		require("supermaven-nvim").setup({
 			-- We map keys ourselves below so <Tab> can fall back to tabout.nvim.
 			disable_keymaps = true,
-			ignore_filetypes = {},
+			ignore_filetypes = {
+				markdown = true,
+				text = true,
+				gitcommit = true,
+				gitrebase = true,
+				help = true,
+			},
 			color = {
 				suggestion_color = "#6c7086",
 				cterm = 244,

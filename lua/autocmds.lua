@@ -2,7 +2,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlights text when yanking",
 	group = vim.api.nvim_create_augroup("my.yank-highlight", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.on_yank()
 	end,
 })
 
@@ -118,12 +118,40 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 			-- commands default to the current buffer/window when called arg-less.
 			local vtsls = require("vtsls").commands
-			map("n", "<leader>cM", function() vtsls.add_missing_imports() end, "Add missing imports (TS)")
-			map("n", "<leader>cO", function() vtsls.organize_imports() end, "Organize imports (TS)")
-			map("n", "<leader>cD", function() vtsls.fix_all() end, "Fix all (TS)")
-			map("n", "<leader>cR", function() vtsls.remove_unused_imports() end, "Remove unused imports (TS)")
-			map("n", "<leader>cA", function() vtsls.source_actions() end, "Source actions (TS)")
-			map("n", "gR", function() vtsls.file_references() end, "File references (TS)")
+			map("n", "<leader>cM", function()
+				vtsls.add_missing_imports()
+			end, "Add missing imports (TS)")
+			map("n", "<leader>cO", function()
+				vtsls.organize_imports()
+			end, "Organize imports (TS)")
+			map("n", "<leader>cD", function()
+				vtsls.fix_all()
+			end, "Fix all (TS)")
+			map("n", "<leader>cR", function()
+				vtsls.remove_unused_imports()
+			end, "Remove unused imports (TS)")
+			map("n", "<leader>cA", function()
+				vtsls.source_actions()
+			end, "Source actions (TS)")
+			map("n", "gR", function()
+				vtsls.file_references()
+			end, "File references (TS)")
+		end
+
+		if client and client.name == "ruff" then
+			-- Python parity with the vtsls bindings above. Format + organize
+			-- imports already run on save via conform; fix_all (auto-applying
+			-- ruff's lint fixes) is the piece conform doesn't cover.
+			local function ruff_action(kind)
+				return function()
+					vim.lsp.buf.code_action({
+						apply = true,
+						context = { only = { kind }, diagnostics = {} },
+					})
+				end
+			end
+			map("n", "<leader>cO", ruff_action("source.organizeImports.ruff"), "Organize imports (Ruff)")
+			map("n", "<leader>cD", ruff_action("source.fixAll.ruff"), "Fix all (Ruff)")
 		end
 	end,
 })
@@ -163,9 +191,6 @@ vim.api.nvim_create_autocmd("FileType", {
 		"noice",
 		"DiffviewFiles",
 		"DiffviewFileHistory",
-		"neotest-output",
-		"neotest-output-panel",
-		"neotest-summary",
 	},
 	callback = function(ev)
 		vim.bo[ev.buf].buflisted = false

@@ -1,4 +1,4 @@
--- PROTOTYPE window layout via edgy.nvim.
+-- Window layout via edgy.nvim.
 -- Self-contained: delete/comment this ONE file to fully disable the layout.
 -- (The only touch outside this file is `open_files_do_not_replace_types` in
 --  neotree.lua, which is harmless on its own — see the summary I gave you.)
@@ -102,7 +102,7 @@ return {
 			})
 		end,
 		opts = {
-			-- Prototype: no animation, snappier and easier to reason about.
+			-- No animation, snappier and easier to reason about.
 			animate = { enabled = false },
 
 			-- Per-edge sizing. edgebar windows CANNOT be resized interactively
@@ -188,7 +188,7 @@ return {
 					open = "Trouble diagnostics toggle",
 				},
 				-- Quickfix list (enhanced by quicker.nvim). ft "qf" covers both
-				-- quickfix and location lists; for this prototype we dock either.
+				-- quickfix and location lists; we dock either.
 				{
 					title = "Quickfix",
 					ft = "qf",

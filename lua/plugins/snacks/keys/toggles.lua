@@ -37,6 +37,28 @@ return {
     { "<leader>uh", function() Snacks.toggle.inlay_hints():toggle() end, desc = "Toggle Inlay Hints" },
 -- toggle wrap
     { "<leader>uw", function() vim.opt.wrap = not vim.opt.wrap:get() end, desc = "Toggle wrap" },
+    { "<leader>ux", function()
+        Snacks.toggle({
+            name = "Virtual Text",
+            get = function() return vim.diagnostic.config().virtual_text ~= false end,
+            set = function(v)
+                local c = vim.diagnostic.config() or {}
+                c.virtual_text = v
+                vim.diagnostic.config(c)
+            end,
+        }):toggle()
+    end, desc = "Toggle Diagnostic Virtual Text" },
+    { "<leader>uX", function()
+        Snacks.toggle({
+            name = "Virtual Lines",
+            get = function() return vim.diagnostic.config().virtual_lines ~= false end,
+            set = function(v)
+                local c = vim.diagnostic.config() or {}
+                c.virtual_lines = v and { current_line = true } or false
+                vim.diagnostic.config(c)
+            end,
+        }):toggle()
+    end, desc = "Toggle Diagnostic Virtual Lines" },
     { "<leader>Dpp", function() Snacks.toggle.profiler():toggle() end, desc = "Toggle Profiler" },
     { "<leader>Dph", function() Snacks.toggle.profiler_highlights():toggle() end, desc = "Toggle Profiler Highlights" },
 	--stylua: ignore end

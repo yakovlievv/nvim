@@ -13,12 +13,11 @@ end
 -----------------
 -- This section changes some of the default motions
 
--- I'm not sure whether to keep it. It's clashing with my muscle memory
--- even thought it's actually in theory much more comfortable
+-- this one is just very comfy
 map({ "x", "n", "o" }, "H", "_", { desc = "Begging of the line" })
 map({ "x", "n", "o" }, "L", "g_", { desc = "End of the line" })
 
--- This one is a big interesting too. i'm still getting used to it
+-- This one is good
 map({ "n", "v" }, "M", "zz", { desc = "center the screen" })
 
 -- this one is acutally good. C-^ is usefull but it's located at a very weird place. This one solves it completely
@@ -40,7 +39,6 @@ vim.keymap.set("n", "<leader>O", function()
 	vim.fn.append(vim.fn.line(".") - 1, vim.fn["repeat"]({ "" }, vim.v.count1))
 end, { desc = "Blank line above (stay put)" })
 
--- Can't decide on one
 map("n", "<C-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move Down" })
 map("n", "<C-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move Up" })
 map("v", "<C-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move Down" })
@@ -145,26 +143,3 @@ map("n", "n", "'Nn'[v:searchforward].'zvzz'", { expr = true, desc = "Next Search
 map({ "x", "o" }, "n", "'Nn'[v:searchforward]", { expr = true, desc = "Next Search Result" })
 map("n", "N", "'nN'[v:searchforward].'zvzz'", { expr = true, desc = "Prev Search Result" })
 map({ "x", "o" }, "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
-
--- Still thinking wether to keep this or just keep mini.bracketed
--- -- Jump so specific diagnostic of certain severity
--- local diagnostic_goto = function(next, severity)
--- 	return function()
--- 		pcall(vim.diagnostic.jump, {
--- 			count = (next and 1 or -1) * vim.v.count1,
--- 			severity = severity and vim.diagnostic.severity[severity] or nil,
--- 			float = true,
--- 		})
--- 	end
--- end
---
--- map("n", "]d", diagnostic_goto(true), { desc = "Next Diagnostic" })
--- map("n", "[d", diagnostic_goto(false), { desc = "Prev Diagnostic" })
--- map("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" })
--- map("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
--- map("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
---
--- map("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
---
--- map("n", "[q", vim.cmd.cprev, { desc = "Previous Quickfix" })
--- map("n", "]q", vim.cmd.cnext, { desc = "Next Quickfix" })
