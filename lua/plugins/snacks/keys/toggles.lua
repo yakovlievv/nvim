@@ -34,8 +34,10 @@ return {
             set = function(v) Snacks.config.image.enabled = v end,
         }):toggle()
     end, desc = "Toggle Image" },
-    { "<leader>uI", function() Snacks.toggle.inlay_hints():toggle() end,          desc = "Toggle Inlay Hints" },
-    { "<leader>Dpp", function() Snacks.toggle.profiler():toggle() end,            desc = "Toggle Profiler" },
+    { "<leader>uh", function() Snacks.toggle.inlay_hints():toggle() end, desc = "Toggle Inlay Hints" },
+-- toggle wrap
+    { "<leader>uw", function() vim.opt.wrap = not vim.opt.wrap:get() end, desc = "Toggle wrap" },
+    { "<leader>Dpp", function() Snacks.toggle.profiler():toggle() end, desc = "Toggle Profiler" },
     { "<leader>Dph", function() Snacks.toggle.profiler_highlights():toggle() end, desc = "Toggle Profiler Highlights" },
-    --stylua: ignore end
+	--stylua: ignore end
 }

@@ -188,6 +188,7 @@ return {
 				"tailwindcss",
 				"eslint", -- ESLint
 				"html", -- HTML
+				"emmet_language_server", -- Emmet abbreviations (html/jsx/tsx/css)
 				"cssls", -- CSS
 				"jsonls", -- JSON
 				"yamlls", -- YAML

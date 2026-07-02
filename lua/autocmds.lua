@@ -101,25 +101,29 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf, silent = true, desc = desc })
 		end
 
-		map("n", "<leader>ch", function()
-			Snacks.toggle.inlay_hints():toggle()
-		end, "Toggle Inlay Hints")
+		-- diagnostics (works without LSP too)
+		map("n", "<leader>cd", function()
+			local bufnr, winid = vim.diagnostic.open_float({ focusable = true })
+			if winid then
+				vim.wo[winid].winhighlight = "NormalFloat:NoiceHover"
+			end
+		end, "Line Diagnostics")
 		map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
-		map("n", "gd", vim.lsp.buf.definition, "Goto Definition")
 
 		local client = vim.lsp.get_client_by_id(ev.data.client_id)
 		if client and client.name == "vtsls" then
-			local function ts_action(name)
-				return function()
-					vim.lsp.buf.code_action({
-						apply = true,
-						context = { only = { name }, diagnostics = {} },
-					})
-				end
-			end
-			map("n", "<leader>cM", ts_action("source.addMissingImports.ts"), "Add missing imports (TS)")
-			map("n", "<leader>cD", ts_action("source.fixAll.ts"), "Fix all (TS)")
-			-- map("n", "<leader>cR", ts_action("source.removeUnused.ts"), "Remove unused (TS)")
+			-- register nvim-vtsls per-buffer state (:VtsExec, :VtsRename, the
+			-- move-to-file refactor handler) and make its `commands` table work.
+			require("vtsls")._on_attach(ev.data.client_id, ev.buf)
+
+			-- commands default to the current buffer/window when called arg-less.
+			local vtsls = require("vtsls").commands
+			map("n", "<leader>cM", function() vtsls.add_missing_imports() end, "Add missing imports (TS)")
+			map("n", "<leader>cO", function() vtsls.organize_imports() end, "Organize imports (TS)")
+			map("n", "<leader>cD", function() vtsls.fix_all() end, "Fix all (TS)")
+			map("n", "<leader>cR", function() vtsls.remove_unused_imports() end, "Remove unused imports (TS)")
+			map("n", "<leader>cA", function() vtsls.source_actions() end, "Source actions (TS)")
+			map("n", "gR", function() vtsls.file_references() end, "File references (TS)")
 		end
 	end,
 })
@@ -223,7 +227,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	end,
 })
 
-
 -- <leader>w (visual): instantly wrap a JSX selection in a tag, no menu.
 -- Stashes the selection via LuaSnip's cut_keys, then expands a tag snippet
 -- that reads it back -- the appended <cmd> fires after the stash completes.
@@ -237,13 +240,8 @@ vim.api.nvim_create_autocmd("FileType", {
 			if not package.loaded["luasnip"] then
 				require("lazy").load({ plugins = { "LuaSnip" } })
 			end
-			local keys = require("luasnip.util.select").cut_keys
-				.. "<cmd>lua require('utils.jsxwrap')()<cr>"
-			vim.api.nvim_feedkeys(
-				vim.api.nvim_replace_termcodes(keys, true, true, true),
-				"n",
-				false
-			)
+			local keys = require("luasnip.util.select").cut_keys .. "<cmd>lua require('utils.jsxwrap')()<cr>"
+			vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(keys, true, true, true), "n", false)
 		end, { buffer = ev.buf, desc = "Wrap JSX selection in tag" })
 	end,
 })

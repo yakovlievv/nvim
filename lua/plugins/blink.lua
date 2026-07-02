@@ -107,7 +107,21 @@ return {
 						module = "lazydev.integrations.blink",
 						score_offset = 100,
 					},
-					lsp = { name = "[LSP]" },
+					lsp = {
+						name = "[LSP]",
+						-- emmet_language_server returns a match for almost any text and
+						-- exact-match-bonuses its way to the top. blink ships a -6 demotion
+						-- for this, but only matches the hyphenated client name; lspconfig
+						-- registers it with underscores, so replicate the demotion here.
+						transform_items = function(_, items)
+							for _, item in ipairs(items) do
+								if item.client_name == "emmet_language_server" then
+									item.score_offset = -6
+								end
+							end
+							return items
+						end,
+					},
 					path = { name = "[Path]" },
 					snippets = { name = "[Snip]" },
 					buffer = { name = "[Buf]" },

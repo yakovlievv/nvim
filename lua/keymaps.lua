@@ -1,3 +1,5 @@
+-- This file contains non-plugin rebindgs. Other rebinds live either at plugin config files or at snacks/keys directory
+
 -- wrapper function
 local function map(modes, key, action, opts)
 	local default_opts = { silent = true, noremap = true }
@@ -28,6 +30,25 @@ map("i", "<C-b>", "<Esc><C-^>", { desc = "switch to previuos buffer" })
 -------------
 -- amazing bindings that improve life
 
+-- insert a new line without leaving normal mode or moving
+
+vim.keymap.set("n", "<leader>o", function()
+	vim.fn.append(vim.fn.line("."), vim.fn["repeat"]({ "" }, vim.v.count1))
+end, { desc = "Blank line below (stay put)" })
+
+vim.keymap.set("n", "<leader>O", function()
+	vim.fn.append(vim.fn.line(".") - 1, vim.fn["repeat"]({ "" }, vim.v.count1))
+end, { desc = "Blank line above (stay put)" })
+
+-- Can't decide on one
+map("n", "<C-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move Down" })
+map("n", "<C-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move Up" })
+map("v", "<C-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move Down" })
+map("v", "<C-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
+
+map("x", "J", ":m '>+1<CR>gv=gv")
+map("x", "K", ":m '<-2<CR>gv=gv")
+
 -- Making splits is an often action. And i wanted to match my tmux
 -- muscle memory. and those bindings are very intuitive
 map("n", "<leader>-", ":split<Cr>", { desc = "Horizontal split" })
@@ -40,33 +61,11 @@ map("n", "<leader>l", "<cmd>Lazy<CR>", { desc = "Open Lazy" })
 map("x", ">", ">gv")
 map("x", "<", "<gv")
 
--- This one is still better than the other version using C-j/k
-map("x", "J", ":m '>+1<CR>gv=gv")
-map("x", "K", ":m '<-2<CR>gv=gv")
+-- stopped using this, cause there is IncRename that does it better
+-- map("n", "<leader>S", ":%s/<<C-r><C-w>>/<C-r><C-w>/gI<Left><Left><Left>", { silent = false, desc = "Substitute word" })
+-- map("v", "<leader>S", ':%s/<C-r>"/<C-r>"/gI<Left><Left><Left>', { silent = false, desc = "Substitute selection" })
 
-local function hover_scroll(dir)
-	local win = vim.api.nvim_get_current_win()
-	local cfg = vim.api.nvim_win_get_config(win)
-
-	-- only scroll if we're inside a float
-	if cfg.relative ~= "" then
-		vim.cmd(("normal! %s<C-e>"):format(dir > 0 and "" or "1"))
-	end
-end
-
-vim.keymap.set("n", "<C-j>", function()
-	hover_scroll(1)
-end)
-
-vim.keymap.set("n", "<C-k>", function()
-	hover_scroll(-1)
-end)
-
--- Usefull sometimes, not very much tbh
-map("n", "<leader>S", ":%s/<<C-r><C-w>>/<C-r><C-w>/gI<Left><Left><Left>", { silent = false, desc = "Substitute word" })
-map("v", "<leader>S", ':%s/<C-r>"/<C-r>"/gI<Left><Left><Left>', { silent = false, desc = "Substitute selection" })
-
--- join lines without moving the cursor
+-- join lines without moving the cursor and without marks
 map("n", "J", function()
 	local pos = vim.api.nvim_win_get_cursor(0)
 	vim.cmd("normal! J")
@@ -81,11 +80,12 @@ map("n", "<leader>=", function()
 end, { desc = "Reindent whole file and keep cursor" })
 
 -- macro replay
-map("n", "Q", "@q", { desc = "Replay macro q" })
+-- map("n", "Q", "@q", { desc = "Replay macro q" })
 
 -- execute stuff
 map("n", "<leader>X", ":!chmod +x %<CR>", { silent = false, desc = "Make executable" })
--- delete current file (with confirmation)
+
+-- delete current file (with confirmation) still working on that one
 map("n", "<leader>fD", function()
 	local file = vim.api.nvim_buf_get_name(0)
 	if file == "" then
@@ -117,31 +117,6 @@ map("n", "<S-Tab>", "zA")
 map("n", "<C-i>", "<C-i>", { desc = "Jumplist forward" })
 map("n", "<C-o>", "<C-o>", { desc = "Jumplist backward" })
 
--- toggle wrap
-map("n", "<leader>uw", function()
-	vim.opt.wrap = not vim.opt.wrap:get()
-end, { desc = "Toggle wrap" })
-
-vim.keymap.set({ "n", "i", "s" }, "<m-j>", function()
-	if not require("noice.lsp").scroll(4) then
-		return "<c-f>"
-	end
-end, { silent = true, expr = true })
-
-vim.keymap.set({ "n", "i", "s" }, "<m-k>", function()
-	if not require("noice.lsp").scroll(-4) then
-		return "<c-b>"
-	end
-end, { silent = true, expr = true })
-
--- diagnostics (works without LSP too)
-map("n", "<leader>cd", function()
-	local bufnr, winid = vim.diagnostic.open_float({ focusable = true })
-	if winid then
-		vim.wo[winid].winhighlight = "NormalFloat:NoiceHover"
-	end
-end, { desc = "Line Diagnostics" })
-
 -- simple write and quit
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 map({ "n", "v", "i" }, "<C-q>", "<Cmd>q<Cr>", { desc = "Close window" })
@@ -171,24 +146,25 @@ map({ "x", "o" }, "n", "'Nn'[v:searchforward]", { expr = true, desc = "Next Sear
 map("n", "N", "'nN'[v:searchforward].'zvzz'", { expr = true, desc = "Prev Search Result" })
 map({ "x", "o" }, "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
 
--- Jump so specific diagnostic of certain severity
-local diagnostic_goto = function(next, severity)
-	return function()
-		pcall(vim.diagnostic.jump, {
-			count = (next and 1 or -1) * vim.v.count1,
-			severity = severity and vim.diagnostic.severity[severity] or nil,
-			float = true,
-		})
-	end
-end
-
-map("n", "]d", diagnostic_goto(true), { desc = "Next Diagnostic" })
-map("n", "[d", diagnostic_goto(false), { desc = "Prev Diagnostic" })
-map("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" })
-map("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
-map("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
-
-map("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
-
-map("n", "[q", vim.cmd.cprev, { desc = "Previous Quickfix" })
-map("n", "]q", vim.cmd.cnext, { desc = "Next Quickfix" })
+-- Still thinking wether to keep this or just keep mini.bracketed
+-- -- Jump so specific diagnostic of certain severity
+-- local diagnostic_goto = function(next, severity)
+-- 	return function()
+-- 		pcall(vim.diagnostic.jump, {
+-- 			count = (next and 1 or -1) * vim.v.count1,
+-- 			severity = severity and vim.diagnostic.severity[severity] or nil,
+-- 			float = true,
+-- 		})
+-- 	end
+-- end
+--
+-- map("n", "]d", diagnostic_goto(true), { desc = "Next Diagnostic" })
+-- map("n", "[d", diagnostic_goto(false), { desc = "Prev Diagnostic" })
+-- map("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" })
+-- map("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
+-- map("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
+--
+-- map("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
+--
+-- map("n", "[q", vim.cmd.cprev, { desc = "Previous Quickfix" })
+-- map("n", "]q", vim.cmd.cnext, { desc = "Next Quickfix" })
