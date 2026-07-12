@@ -69,12 +69,12 @@ return {
 					{ utils.pretty_path },
 
 					-- Breadcrumbs (LSP document symbols via trouble.nvim)
-					{
-						symbols.get,
-						cond = function()
-							return vim.b.trouble_lualine ~= false and symbols.has()
-						end,
-					},
+					-- {
+					-- 	symbols.get,
+					-- 	cond = function()
+					-- 		return vim.b.trouble_lualine ~= false and symbols.has()
+					-- 	end,
+					-- },
 				},
 
 				lualine_x = {
@@ -130,8 +130,8 @@ return {
 				},
 
 				lualine_y = {
+					"diagnostics",
 					{
-						"diagnostics",
 						symbols = {
 							error = icons.diagnostics.error,
 							warn = icons.diagnostics.warn,

@@ -4,6 +4,12 @@ return {
 	lazy = false,
 	priority = 1000,
 	config = function()
+		-- if vim.fn.has("mac") == 1 then
+		-- 	Transparent_background = true
+		-- elseif vim.fn.has("unix") == 1 then
+		-- 	Transparent_background = false
+		-- end
+
 		require("catppuccin").setup({
 			compile = true,
 			flavour = "mocha",

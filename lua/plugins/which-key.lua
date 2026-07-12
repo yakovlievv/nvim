@@ -29,6 +29,7 @@ return {
 			{ "<leader>gx", group = "conflicts" },
 			{ "<leader>h", group = "hunks" },
 			{ "<leader>s", group = "search" },
+			{ "<leader>t", group = "trouble" },
 			-- { "<leader>v", group = "void (no yank)" },
 			{ "<leader>u", group = "ui toggles" },
 			{ "<leader>cg", group = "generate docstrings" },

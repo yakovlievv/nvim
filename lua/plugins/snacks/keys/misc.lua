@@ -28,7 +28,7 @@ return {
 		desc = "Toggle floating Snacks terminal",
 	},
     -- stylua: ignore start
-	{ "<leader>t", function() Snacks.terminal.toggle() end, mode = { "n" }, desc = "Toggle snacks split terminal" },
+	{ "<leader>T", function() Snacks.terminal.toggle() end, mode = { "n" }, desc = "Toggle snacks split terminal" },
     -- words
 	{ "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Next Reference", mode = { "n", "t" } },
 	{ "[[", function() Snacks.words.jump(-vim.v.count1) end, desc = "Prev Reference", mode = { "n", "t" } },
