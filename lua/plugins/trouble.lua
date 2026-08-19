@@ -14,7 +14,9 @@ return {
 			desc = "LSP refs/defs/impls (Trouble)",
 		},
 		{ "<leader>tl", "<cmd>Trouble loclist toggle<cr>", desc = "Location List (Trouble)" },
+		{ "<leader>tt", "<cmd>Trouble todo toggle<cr>", desc = "Location List (Trouble)" },
 		{ "<leader>tq", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix List (Trouble)" },
+		{ "<leader>tr", "<cmd>Trouble lsp_references toggle<cr>", desc = "Quickfix List (Trouble)" },
 		{
 			"]t",
 			function()

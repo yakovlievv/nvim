@@ -1,7 +1,7 @@
 return {
 	"nvim-lualine/lualine.nvim",
 	event = "VeryLazy",
-	dependencies = { "nvim-mini/mini.icons", "catppuccin" },
+	dependencies = { "nvim-mini/mini.icons" },
 
 	init = function()
 		vim.g.lualine_laststatus = vim.o.laststatus
@@ -17,6 +17,30 @@ return {
 		local utils = require("utils.lualine")
 		local icons = require("utils.icons")
 
+		-- Statusline background. Themes disagree about how dark section `c`
+		-- should be -- kanagawa uses `ui.bg_p1`, which is noticeably lighter
+		-- than the tint every other panel in this config uses. Repaint it with
+		-- the shared panel colour (`PanelNormal`, set per-theme in
+		-- plugins/colorscheme.lua) so the statusline matches edgy sidebars,
+		-- floats and the completion menu.
+		--
+		-- lualine re-invokes a function `theme` on every `setup_theme()`,
+		-- including from its own ColorScheme autocmd, so this survives live
+		-- theme switches. Sections a/b keep the theme's own colours.
+		local function theme()
+			local resolved = require("lualine.utils.loader").load_theme("auto")
+			local panel = vim.api.nvim_get_hl(0, { name = "PanelNormal", link = false }).bg
+			if panel then
+				panel = string.format("#%06x", panel)
+				for _, mode in pairs(resolved) do
+					if mode.c then
+						mode.c.bg = panel
+					end
+				end
+			end
+			return resolved
+		end
+
 		-- Breadcrumbs via trouble.nvim symbols (same approach as LazyVim)
 		local symbols = require("trouble").statusline({
 			mode = "lsp_document_symbols",
@@ -26,12 +50,11 @@ return {
 			format = "{kind_icon}{symbol.name:Icon}",
 			hl_group = "lualine_c_normal",
 		})
-
 		vim.opt.laststatus = 3
 
 		require("lualine").setup({
 			options = {
-				theme = "auto",
+				theme = theme,
 				globalstatus = vim.o.laststatus == 3,
 				component_separators = { left = "", right = "" },
 				section_separators = { left = "", right = "" },
@@ -124,14 +147,14 @@ return {
 						require("lazy.status").updates,
 						cond = require("lazy.status").has_updates,
 						color = function()
-							return { fg = "#fab387" }
+							return { fg = snacks.util.color("Special") }
 						end,
 					},
 				},
 
 				lualine_y = {
-					"diagnostics",
 					{
+						"diagnostics",
 						symbols = {
 							error = icons.diagnostics.error,
 							warn = icons.diagnostics.warn,

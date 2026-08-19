@@ -7,6 +7,8 @@ vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
 
+vim.opt.ttimeoutlen = 0
+
 local opt = vim.opt
 local g = vim.g
 
@@ -61,6 +63,19 @@ opt.laststatus = 3 -- global statusline
 opt.wrap = false -- disable line wrapping
 opt.termguicolors = true -- enable 24-bit colors
 opt.fillchars:append({ fold = " " })
+-- Blank out every window-divider glyph. Combined with `WinSeparator` having no
+-- background (see plugins/colorscheme.lua), the divider becomes an unpainted
+-- 1-cell gap, i.e. transparent. `horiz*` matter because laststatus=3 means
+-- horizontal splits are divided by WinSeparator, not by a statusline.
+opt.fillchars:append({
+	vert = " ",
+	vertleft = " ",
+	vertright = " ",
+	horiz = " ",
+	horizup = " ",
+	horizdown = " ",
+	verthoriz = " ",
+})
 
 -- Scrolling & Signs
 opt.scrolloff = 5 -- keep 5 lines visible above/below cursor
@@ -93,10 +108,10 @@ opt.pumblend = 10 -- slight transparency on completion popup
 
 local icons = require("utils.icons")
 vim.diagnostic.config({
-	-- virtual lines (current line) on by default, virtual text off; toggle each
+	-- virtual text on by default, virtual lines off; toggle each
 	-- independently: <leader>ux (text), <leader>uX (lines)
-	virtual_text = false,
-	virtual_lines = { current_line = true },
+	virtual_text = { spacing = 4, source = "if_many", prefix = "●" },
+	virtual_lines = false,
 	signs = {
 		text = {
 

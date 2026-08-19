@@ -24,7 +24,7 @@ Event.mappings["User LazyFile"] = Event.mappings.LazyFile
 
 require("lazy").setup({
 	spec = { import = "plugins" },
-	install = { colorscheme = { "catppuccin", "default" } },
+	-- install = { colorscheme = { "tokyonight", "default" } },
 	change_detection = { enabled = false },
 	checker = { enabled = false },
 	rocks = { enabled = false }, -- luarocks handled by vhyrro/luarocks.nvim instead

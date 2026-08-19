@@ -56,7 +56,7 @@ return {
     -- search
     { "<leader>sr", function() Snacks.picker.registers({ preview = false }) end,            desc = "Registers" },
     { "<leader>sa", function() Snacks.picker.autocmds({ preview = false }) end,             desc = "Autocmds" },
-    { "<leader>sc", function() Snacks.picker.commands({ preview = false }) end,             desc = "Commands" },
+    { "<leader>sC", function() Snacks.picker.commands({ preview = false }) end,             desc = "Commands" },
     { "<leader>sd", function() Snacks.picker.diagnostics() end,                             desc = "Diagnostics" },
     { "<leader>sD", function() Snacks.picker.diagnostics_buffer() end,                      desc = "Buffer Diagnostics" },
     { "<leader>sh", function() Snacks.picker.help() end,                                    desc = "Help Pages" },
@@ -71,6 +71,7 @@ return {
     { "<leader>sq", function() Snacks.picker.qflist() end,                                  desc = "Quickfix List" },
     { "<leader>r",  function() Snacks.picker.resume() end,                                  desc = "Resume" },
     { "<leader>su", function() Snacks.picker.undo() end,                                    desc = "Undo History" },
-    { "<leader>sC", function() Snacks.picker.colorschemes() end,                            desc = "Colorschemes" },
-    --stylua: ignore end
+    { "<leader>sc", function() Snacks.picker.colorschemes() end,                            desc = "Colorschemes" },
+	--stylua: ignore end
 }
+

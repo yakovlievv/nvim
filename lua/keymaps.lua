@@ -24,6 +24,7 @@ map({ "n", "v" }, "M", "zz", { desc = "center the screen" })
 map({ "n", "x" }, "<C-b>", "<C-^>", { desc = "switch to previuos buffer" })
 map("i", "<C-b>", "<Esc><C-^>", { desc = "switch to previuos buffer" })
 
+map("i", "<C-c>", "<Esc>", { desc = "switch to previuos buffer" })
 -------------
 ---- QOL ----
 -------------

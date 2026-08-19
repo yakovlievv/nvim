@@ -127,7 +127,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			map("n", "<leader>cD", function()
 				vtsls.fix_all()
 			end, "Fix all (TS)")
-			map("n", "<leader>cR", function()
+			map("n", "<leader>cu", function()
 				vtsls.remove_unused_imports()
 			end, "Remove unused imports (TS)")
 			map("n", "<leader>cA", function()

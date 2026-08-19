@@ -43,7 +43,7 @@ return {
             get = function() return vim.diagnostic.config().virtual_text ~= false end,
             set = function(v)
                 local c = vim.diagnostic.config() or {}
-                c.virtual_text = v
+                c.virtual_text = v and { spacing = 4, source = "if_many", prefix = "●" } or false
                 vim.diagnostic.config(c)
             end,
         }):toggle()

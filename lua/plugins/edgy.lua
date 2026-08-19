@@ -108,9 +108,28 @@ return {
 			-- Per-edge sizing. edgebar windows CANNOT be resized interactively
 			-- like normal splits, so these values are the source of truth.
 			options = {
-				left = { size = 40 }, -- columns
+				left = { size = 35 }, -- columns
 				bottom = { size = 15 }, -- lines
-				right = { size = 60 }, -- columns (claude needs room)
+				right = { size = 40 }, -- columns (claude needs room)
+			},
+
+			-- Window-local options applied to EVERY edgy window.
+			-- This REPLACES edgy's default winhighlight string, so edgy's three
+			-- default mappings are repeated here verbatim; the additions are
+			-- NormalNC (unfocused windows are drawn with NormalNC, not Normal --
+			-- without this the panel tint vanishes the moment you leave the
+			-- split) and EndOfBuffer/SignColumn so the empty area below the
+			-- content is tinted too. EdgyNormal itself is defined in
+			-- plugins/colorscheme.lua (shared overrides).
+			wo = {
+				winhighlight = table.concat({
+					"WinBar:EdgyWinBar",
+					"WinBarNC:EdgyWinBarNC",
+					"Normal:EdgyNormal",
+					"NormalNC:EdgyNormal",
+					"EndOfBuffer:EdgyNormal",
+					"SignColumn:EdgyNormal",
+				}, ","),
 			},
 
 			-- -------------------------------------------------------------
