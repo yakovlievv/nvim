@@ -1,3 +1,5 @@
+require("vim._core.ui2").enable()
+
 -- Disable unused built-in plugins
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
@@ -11,6 +13,8 @@ vim.opt.ttimeoutlen = 0
 
 local opt = vim.opt
 local g = vim.g
+
+-- opt.cmdheight = 0
 
 -- Leader keys
 g.mapleader = " "
