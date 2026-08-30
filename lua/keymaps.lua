@@ -3,66 +3,29 @@
 -- wrapper function
 local function map(modes, key, action, opts)
 	local default_opts = { silent = true, noremap = true }
+
 	-- merge tables, user opts override defaults
 	local final_opts = vim.tbl_extend("force", default_opts, opts or {})
 	vim.keymap.set(modes, key, action, final_opts)
 end
 
------------------
----- MOTIONS ----
------------------
--- This section changes some of the default motions
-
--- this one is just very comfy
-map({ "x", "n", "o" }, "H", "_", { desc = "Begging of the line" })
-map({ "x", "n", "o" }, "L", "g_", { desc = "End of the line" })
-
--- This one is good
-map({ "n", "v" }, "M", "zz", { desc = "center the screen" })
-
 -- this one is acutally good. C-^ is usefull but it's located at a very weird place. This one solves it completely
 map({ "n", "x" }, "<C-b>", "<C-^>", { desc = "switch to previuos buffer" })
 map("i", "<C-b>", "<Esc><C-^>", { desc = "switch to previuos buffer" })
 
-map("i", "<C-c>", "<Esc>", { desc = "switch to previuos buffer" })
--------------
----- QOL ----
--------------
--- amazing bindings that improve life
-
--- insert a new line without leaving normal mode or moving
-
-vim.keymap.set("n", "<leader>o", function()
-	vim.fn.append(vim.fn.line("."), vim.fn["repeat"]({ "" }, vim.v.count1))
-end, { desc = "Blank line below (stay put)" })
-
-vim.keymap.set("n", "<leader>O", function()
-	vim.fn.append(vim.fn.line(".") - 1, vim.fn["repeat"]({ "" }, vim.v.count1))
-end, { desc = "Blank line above (stay put)" })
-
+-- moving lines in n and v modes. this one is real good.
 map("n", "<C-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move Down" })
 map("n", "<C-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move Up" })
 map("v", "<C-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move Down" })
 map("v", "<C-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
 
+-- this is the same thing but my older version. i stil. don't know which one to keep
 map("x", "J", ":m '>+1<CR>gv=gv")
 map("x", "K", ":m '<-2<CR>gv=gv")
-
--- Making splits is an often action. And i wanted to match my tmux
--- muscle memory. and those bindings are very intuitive
-map("n", "<leader>-", ":split<Cr>", { desc = "Horizontal split" })
-map("n", "<leader>|", ":vsplit<Cr>", { desc = "Vertical split" })
-
--- Use this all the time
-map("n", "<leader>l", "<cmd>Lazy<CR>", { desc = "Open Lazy" })
 
 -- This seriously just have to be the default
 map("x", ">", ">gv")
 map("x", "<", "<gv")
-
--- stopped using this, cause there is IncRename that does it better
--- map("n", "<leader>S", ":%s/<<C-r><C-w>>/<C-r><C-w>/gI<Left><Left><Left>", { silent = false, desc = "Substitute word" })
--- map("v", "<leader>S", ':%s/<C-r>"/<C-r>"/gI<Left><Left><Left>', { silent = false, desc = "Substitute selection" })
 
 -- join lines without moving the cursor and without marks
 map("n", "J", function()
@@ -77,9 +40,6 @@ map("n", "<leader>=", function()
 	vim.cmd("normal! gg=G")
 	vim.fn.winrestview(view)
 end, { desc = "Reindent whole file and keep cursor" })
-
--- macro replay
--- map("n", "Q", "@q", { desc = "Replay macro q" })
 
 -- execute stuff
 map("n", "<leader>X", ":!chmod +x %<CR>", { silent = false, desc = "Make executable" })
@@ -116,15 +76,12 @@ map("n", "<S-Tab>", "zA")
 map("n", "<C-i>", "<C-i>", { desc = "Jumplist forward" })
 map("n", "<C-o>", "<C-o>", { desc = "Jumplist backward" })
 
--- simple write and quit
+-- simpler write and quit
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 map({ "n", "v", "i" }, "<C-q>", "<Cmd>q<Cr>", { desc = "Close window" })
 
 -- escape disable search-highlight
 map("n", "<Esc>", "<cmd>nohlsearch<CR>")
-
--- this pisses me
-map("i", "<C-p>", "<Nop>")
 
 -- recentering viewport after actions
 map({ "n", "x", "o" }, "<C-d>", "<C-d>zz")
@@ -144,3 +101,38 @@ map("n", "n", "'Nn'[v:searchforward].'zvzz'", { expr = true, desc = "Next Search
 map({ "x", "o" }, "n", "'Nn'[v:searchforward]", { expr = true, desc = "Next Search Result" })
 map("n", "N", "'nN'[v:searchforward].'zvzz'", { expr = true, desc = "Prev Search Result" })
 map({ "x", "o" }, "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
+
+---------------
+---- TESTS ----
+---------------
+-- this section is about some questioable bindings that i'm still testing out
+
+-- NOTE: after a while of testing i just couldn't get used to it. so instead i rely on $ _
+-- map({ "x", "n", "o" }, "H", "_", { desc = "Begging of the line" })
+-- map({ "x", "n", "o" }, "L", "g_", { desc = "End of the line" })
+
+-- NOTE: this one was a test and it failed. C-c as esc isn't comfy
+-- map("i", "<C-c>", "<Esc>", { desc = "switch to previuos buffer" })
+
+-- This one is questionable to this day
+map({ "n", "v" }, "M", "zz", { desc = "center the screen" })
+
+-- i just don't think i can get used to this. it suposed to put a blank line below you and not leave normal mode but idk
+vim.keymap.set("n", "<leader>o", function()
+	vim.fn.append(vim.fn.line("."), vim.fn["repeat"]({ "" }, vim.v.count1))
+end, { desc = "Blank line below (stay put)" })
+
+vim.keymap.set("n", "<leader>O", function()
+	vim.fn.append(vim.fn.line(".") - 1, vim.fn["repeat"]({ "" }, vim.v.count1))
+end, { desc = "Blank line above (stay put)" })
+
+-- NOTE: this has been removed due to me discovering <C-w>s / <C-w>v
+-- map("n", "<leader>-", ":split<Cr>", { desc = "Horizontal split" })
+-- map("n", "<leader>|", ":vsplit<Cr>", { desc = "Vertical split" })
+
+-- NOTE: stopped using this, cause there is IncRename that does it better
+-- map("n", "<leader>S", ":%s/<<C-r><C-w>>/<C-r><C-w>/gI<Left><Left><Left>", { silent = false, desc = "Substitute word" })
+-- map("v", "<leader>S", ':%s/<C-r>"/<C-r>"/gI<Left><Left><Left>', { silent = false, desc = "Substitute selection" })
+
+-- NOTE: this is now default: macro replay
+-- map("n", "Q", "@q", { desc = "Replay macro q" })

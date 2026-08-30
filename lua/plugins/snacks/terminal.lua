@@ -4,6 +4,11 @@ return {
 			filetype = "snacks_terminal",
 		},
 		wo = {},
+		border = "none",
+		style = "float",
+		relative = "editor",
+		width = math.floor(vim.o.columns * 0.95),
+		height = math.floor(vim.o.lines * 0.95),
 		stack = true, -- when enabled, multiple split windows with the same position will be stacked together (useful for terminals)
 		keys = {
 			q = "hide",

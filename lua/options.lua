@@ -71,15 +71,15 @@ opt.fillchars:append({ fold = " " })
 -- background (see plugins/colorscheme.lua), the divider becomes an unpainted
 -- 1-cell gap, i.e. transparent. `horiz*` matter because laststatus=3 means
 -- horizontal splits are divided by WinSeparator, not by a statusline.
-opt.fillchars:append({
-	vert = " ",
-	vertleft = " ",
-	vertright = " ",
-	horiz = " ",
-	horizup = " ",
-	horizdown = " ",
-	verthoriz = " ",
-})
+-- opt.fillchars:append({
+-- 	vert = " ",
+-- 	vertleft = " ",
+-- 	vertright = " ",
+-- 	horiz = " ",
+-- 	horizup = " ",
+-- 	horizdown = " ",
+-- 	verthoriz = " ",
+-- })
 
 -- Scrolling & Signs
 opt.scrolloff = 5 -- keep 5 lines visible above/below cursor

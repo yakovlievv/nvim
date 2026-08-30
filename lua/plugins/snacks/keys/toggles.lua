@@ -35,6 +35,15 @@ return {
         }):toggle()
     end, desc = "Toggle Image" },
     { "<leader>uh", function() Snacks.toggle.inlay_hints():toggle() end, desc = "Toggle Inlay Hints" },
+    -- Statusline + cmdline share one flag, see utils/transparency.lua
+    { "<leader>uo", function()
+        local transparency = require("utils.transparency")
+        Snacks.toggle({
+            name = "Transparent Bars",
+            get = function() return transparency.enabled end,
+            set = function(v) transparency.set(v) end,
+        }):toggle()
+    end, desc = "Toggle Transparent Statusline/Cmdline" },
 -- toggle wrap
     { "<leader>uw", function() vim.opt.wrap = not vim.opt.wrap:get() end, desc = "Toggle wrap" },
     { "<leader>ux", function()

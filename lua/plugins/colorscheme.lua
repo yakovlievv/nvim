@@ -196,6 +196,8 @@ local function overrides(p)
 		DiagnosticUnderlineHint = { undercurl = true, sp = p.hint },
 		DiagnosticUnderlineOk = { undercurl = true, sp = p.ok },
 
+		MsgSeparator = { bg = "NONE" },
+
 		-- Treesitter Context: let the buffer show through, keep only the
 		-- separator, which is an underline coloured via `sp`.
 		TreesitterContext = { bg = "NONE", fg = "NONE" },
@@ -205,7 +207,7 @@ local function overrides(p)
 		-- Transparent window dividers. The glyphs are blanked out via fillchars
 		-- in options.lua; clearing fg/bg here keeps the cell unpainted so the
 		-- terminal background shows through.
-		WinSeparator = { fg = "NONE", bg = "NONE" },
+		WinSeparator = { fg = p.dim, bg = "NONE" },
 
 		-- Bufferline neo-tree offset header
 		BufferlineOffsetDim = { fg = p.dim },
@@ -277,6 +279,19 @@ local function overrides(p)
 	if p.bg then
 		groups.LazyNormal = { bg = p.bg }
 		groups.SnacksPickerListVscode = { bg = p.bg }
+	end
+
+	-- The bottom two rows -- lualine's statusline and the message/command line
+	-- under it -- are driven from one flag so they can never disagree. kanagawa
+	-- is why this exists: it paints `MsgArea` with a solid tint even in
+	-- transparent mode, leaving a dark slab beneath an otherwise see-through UI.
+	-- plugins/lualine.lua reads the same flag for its own sections; `<leader>uo`
+	-- toggles both.
+	local bars = require("utils.transparency").bg(p.panel)
+	if bars then
+		for _, group in ipairs({ "MsgArea", "StatusLine", "StatusLineNC" }) do
+			groups[group] = { bg = bars, fg = p.fg }
+		end
 	end
 
 	return groups

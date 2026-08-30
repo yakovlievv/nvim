@@ -50,7 +50,7 @@ return {
 		},
 	},
 	layout = {
-		preset = "fancy",
+		preset = "ivy",
 	},
 	on_show = function(picker)
 		if picker.resolved_layout and picker.resolved_layout.preset == "vscode" then

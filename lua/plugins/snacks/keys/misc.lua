@@ -3,6 +3,8 @@ return {
 	-- scratch
 	{ "<leader>fs", function() Snacks.scratch.select() end, desc = "Select Scratch Buffer" },
 	{ "<leader>.", function() Snacks.scratch() end, desc = "Toggle Scratch Buffer" },
+	{ "<leader>l", function() vim.cmd("Lazy") end, desc = "Call lazy" },
+
 	-- rename
 	{ "<leader>fR", function() Snacks.rename.rename_file() end, desc = "Rename File", mode = { "n" } },
 	-- bufdelete
