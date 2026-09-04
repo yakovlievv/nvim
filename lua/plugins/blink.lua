@@ -31,6 +31,26 @@ return {
 
 	config = function()
 		require("blink.cmp").setup({
+			-- no completion inside comments. in insert mode the cursor sits after
+			-- the char just typed, so query col - 1; pcall guards buffers with no
+			-- treesitter parser
+			enabled = function()
+				local col = vim.fn.col(".") - 1
+				if col == 0 then
+					return true
+				end
+				local ok, node = pcall(vim.treesitter.get_node, {
+					pos = { vim.fn.line(".") - 1, col - 1 },
+				})
+				if not ok or not node then
+					return true
+				end
+				return not vim.tbl_contains(
+					{ "comment", "line_comment", "block_comment", "comment_content" },
+					node:type()
+				)
+			end,
+
 			cmdline = {
 				enabled = true,
 				keymap = { preset = "inherit" },
@@ -92,7 +112,6 @@ return {
 					-- window = { border = "rounded" },
 				},
 			},
-
 			signature = { enabled = true, window = { border = "none" } },
 
 			snippets = {
@@ -131,10 +150,7 @@ return {
 						min_keyword_length = 3,
 						-- only pull dictionary words in prose-y filetypes
 						enabled = function()
-							return vim.tbl_contains(
-								{ "markdown", "text", "gitcommit", "tex", "" },
-								vim.bo.filetype
-							)
+							return vim.tbl_contains({ "markdown", "text", "gitcommit", "tex", "" }, vim.bo.filetype)
 						end,
 						opts = {
 							dictionary_files = { "/usr/share/dict/words" },
