@@ -5,7 +5,6 @@ return {
 	opts = {
 		dashboard = require("plugins.snacks.dashboard"),
 		picker = require("plugins.snacks.picker"),
-		notifier = require("plugins.snacks.notifier"),
 		terminal = require("plugins.snacks.terminal"),
 		animate = { enabled = true },
 		bigfile = { enabled = true },
@@ -13,13 +12,15 @@ return {
 		input = { enabled = true },
 		bufdelete = { enabled = true },
 		quickfile = { enabled = true },
-		scope = { enabled = false },
 		statuscolumn = { enabled = true },
 		words = { enabled = true },
-		image = require("plugins.snacks.image"),
-		explorer = { enabled = false },
-		scroll = require("plugins.snacks.scroll"),
+		image = { enabled = true },
 		scratch = { enabled = true },
+
+		notifier = { enabled = false },
+		scope = { enabled = false },
+		scroll = { enabled = false, animate = { duration = { step = 4, total = 150 }, easing = "linear" } },
+		explorer = { enabled = false },
 	},
 
 	keys = require("plugins.snacks.keys"),
