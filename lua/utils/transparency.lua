@@ -23,7 +23,7 @@ local M = {}
 -- Opaque by default: both rows sit on the shared panel tint, so the bottom of
 -- the screen reads as one continuous surface with the edgy sidebars. Flip it
 -- with `<leader>uo` to let the terminal show through instead.
-M.enabled = false
+M.enabled = true
 
 --- Background for the bottom bars: "NONE" while transparent, else `opaque`.
 ---@param opaque string? colour to fall back to when transparency is off

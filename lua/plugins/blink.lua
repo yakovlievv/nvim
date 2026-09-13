@@ -6,6 +6,10 @@ return {
 	build = "source ~/.local/share/cargo/env && cargo build --release",
 	dependencies = {
 		{
+			"mikavilpas/blink-ripgrep.nvim",
+			version = "*", -- use the latest stable version
+		},
+		{
 			"L3MON4D3/LuaSnip",
 			dependencies = { "rafamadriz/friendly-snippets" },
 			version = "v2.*",
@@ -119,8 +123,17 @@ return {
 			},
 
 			sources = {
-				default = { "lazydev", "lsp", "path", "snippets", "buffer", "dictionary" },
+				default = { "lazydev", "lsp", "ripgrep", "path", "snippets", "buffer", "dictionary" },
 				providers = {
+					-- 👇🏻👇🏻 add the ripgrep provider config below
+					ripgrep = {
+						module = "blink-ripgrep",
+						name = "Ripgrep",
+						-- see the full configuration below for all available options
+						---@module "blink-ripgrep"
+						---@type blink-ripgrep.Options
+						opts = {},
+					},
 					lazydev = {
 						name = "[Dev]",
 						module = "lazydev.integrations.blink",

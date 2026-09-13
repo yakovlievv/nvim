@@ -39,44 +39,48 @@ return {
 	--stylua: ignore end
 
 	-- old stuff
-	-- { "<leader>n", function()
-	--     Snacks.picker.notifications({
-	--         layout = {
-	--             preset = "vertical",
-	--             layout = {
-	--                 backdrop = false,
-	--                 width = 0.7,
-	--                 min_width = 30,
-	--                 height = 0.7,
-	--                 min_height = 30,
-	--                 box = "vertical",
-	--                 border = true,
-	--                 title = "{title} {live} {flags}",
-	--                 title_pos = "center",
-	--                 { win = "input", height = 1, border = "bottom" },
-	--                 { win = "list", border = "none" },
-	--                 { win = "preview", title = "{preview}", height = 0.5, border = "top" },
-	--             },
-	--         },
-	--         confirm = function(picker, item)
-	--             if item and item.item then
-	--                 local notif = item.item
-	--                 local msg = notif.msg
-	--                 if type(msg) == "table" then
-	--                     msg = table.concat(msg, "\n")
-	--                 end
-	--                 -- Optionally include title
-	--                 if notif.title and notif.title ~= "" then
-	--                     msg = notif.title .. ": " .. msg
-	--                 end
-	--                 vim.fn.setreg("+", msg)
-	--                 vim.fn.setreg("*", msg)
-	--                 Snacks.notify.info("Copied to clipboard")
-	--             end
-	--             picker:close()
-	--         end,
-	--     })
-	-- end, desc = "Notification History" },
+	-- {
+	-- 	"<leader>n",
+	-- 	function()
+	-- 		Snacks.picker.notifications({
+	-- 			layout = {
+	-- 				preset = "vertical",
+	-- 				layout = {
+	-- 					backdrop = false,
+	-- 					width = 0.7,
+	-- 					min_width = 30,
+	-- 					height = 0.7,
+	-- 					min_height = 30,
+	-- 					box = "vertical",
+	-- 					border = true,
+	-- 					title = "{title} {live} {flags}",
+	-- 					title_pos = "center",
+	-- 					{ win = "input", height = 1, border = "bottom" },
+	-- 					{ win = "list", border = "none" },
+	-- 					{ win = "preview", title = "{preview}", height = 0.5, border = "top" },
+	-- 				},
+	-- 			},
+	-- 			confirm = function(picker, item)
+	-- 				if item and item.item then
+	-- 					local notif = item.item
+	-- 					local msg = notif.msg
+	-- 					if type(msg) == "table" then
+	-- 						msg = table.concat(msg, "\n")
+	-- 					end
+	-- 					-- Optionally include title
+	-- 					if notif.title and notif.title ~= "" then
+	-- 						msg = notif.title .. ": " .. msg
+	-- 					end
+	-- 					vim.fn.setreg("+", msg)
+	-- 					vim.fn.setreg("*", msg)
+	-- 					Snacks.notify.info("Copied to clipboard")
+	-- 				end
+	-- 				picker:close()
+	-- 			end,
+	-- 		})
+	-- 	end,
+	-- 	desc = "Notification History",
+	-- },
 	-- { "<leader>fp", function() Snacks.picker.projects() end,                                desc = "Projects" },
 	-- { "<leader>sC", function() Snacks.picker.commands({ layout = "select"}) end,            desc = "Commands" },
 }

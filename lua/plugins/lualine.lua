@@ -110,6 +110,25 @@ return {
 			accents.terminal = accents.terminal or accents.command
 			mode_accents = accents
 
+			-- modicator reads these groups to colour CursorLineNr; its lualine
+			-- integration can't see a function theme or the mode_dot component, so
+			-- set them here from the same accents (re-runs on every theme switch).
+			local mode_groups = {
+				NormalMode = accents.normal,
+				InsertMode = accents.insert,
+				VisualMode = accents.visual,
+				SelectMode = accents.visual,
+				CommandMode = accents.command,
+				ReplaceMode = accents.replace,
+				TerminalMode = accents.terminal,
+				TerminalNormalMode = accents.normal,
+			}
+			for group, fg in pairs(mode_groups) do
+				if fg then
+					vim.api.nvim_set_hl(0, group, { fg = fg })
+				end
+			end
+
 			-- "NONE" while transparency is on, so the terminal shows through the
 			-- whole row; the shared panel tint otherwise. utils/transparency.lua
 			-- paints the cmdline underneath from the same flag.
