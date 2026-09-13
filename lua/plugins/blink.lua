@@ -163,7 +163,9 @@ return {
 						min_keyword_length = 3,
 						-- only pull dictionary words in prose-y filetypes
 						enabled = function()
-							return vim.tbl_contains({ "markdown", "text", "gitcommit", "tex", "" }, vim.bo.filetype)
+							-- skip entirely when no dictionary is installed (e.g. headless servers)
+							return vim.uv.fs_stat("/usr/share/dict/words") ~= nil
+								and vim.tbl_contains({ "markdown", "text", "gitcommit", "tex", "" }, vim.bo.filetype)
 						end,
 						opts = {
 							dictionary_files = { "/usr/share/dict/words" },

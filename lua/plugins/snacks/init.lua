@@ -14,7 +14,7 @@ return {
 		quickfile = { enabled = true },
 		statuscolumn = { enabled = true },
 		words = { enabled = true },
-		image = { enabled = true },
+		image = { enabled = vim.env.SSH_CONNECTION == nil },
 		scratch = { enabled = true },
 
 		notifier = { enabled = false },
