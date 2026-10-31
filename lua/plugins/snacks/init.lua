@@ -24,4 +24,29 @@ return {
 	},
 
 	keys = require("plugins.snacks.keys"),
+
+	config = function(_, opts)
+		-- Upstream skips the XTVERSION query under tmux only when extended-keys is "on".
+		-- With "always" the reply (e.g. "ghostty 1.3.1") plus a bracketed paste leak into the buffer.
+		-- Remove once https://github.com/folke/snacks.nvim/pull/2864 is merged.
+		local term = require("snacks.image.terminal")
+		local detect = term._detect
+		term._detect = function(cb)
+			local system = vim.fn.system
+			vim.fn.system = function(cmd, ...)
+				local out = system(cmd, ...)
+				if type(cmd) == "table" and cmd[1] == "tmux" and cmd[2] == "show" then
+					out = out:gsub(" always(%s*)$", " on%1")
+				end
+				return out
+			end
+			local ok, err = pcall(detect, cb)
+			vim.fn.system = system
+			if not ok then
+				error(err, 0)
+			end
+		end
+
+		require("snacks").setup(opts)
+	end,
 }
