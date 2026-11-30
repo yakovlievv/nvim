@@ -392,9 +392,21 @@ local themes = {
 				-- painting `ui.bg_gutter` (sumiInk4), so LineNr/SignColumn/
 				-- FoldColumn/DiagnosticSign*/GitSigns* stay a solid slab. Blanking
 				-- the semantic color here fixes all of them at once.
-				colors = prefs.transparent and {
-					theme = { all = { ui = { bg_gutter = "none" } } },
-				} or nil,
+				colors = {
+					-- Kanagawa Plum: wave's backgrounds and lines retinted, text colours stock.
+					palette = {
+						sumiInk0 = "#141018",
+						sumiInk1 = "#18141d",
+						sumiInk2 = "#1c1721",
+						sumiInk3 = "#1c1721",
+						sumiInk4 = "#231d2a",
+						sumiInk5 = "#38303f",
+						sumiInk6 = "#4d4554",
+						waveBlue1 = "#38303f",
+						waveBlue2 = "#55407a",
+					},
+					theme = prefs.transparent and { all = { ui = { bg_gutter = "none" } } } or {},
+				},
 			},
 		},
 	},
