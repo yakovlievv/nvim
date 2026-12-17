@@ -17,5 +17,10 @@ return {
 		{ "<M-j>", "<cmd>TmuxNavigateDown<cr>", mode = { "n", "i", "t" } },
 		{ "<M-k>", "<cmd>TmuxNavigateUp<cr>", mode = { "n", "i", "t" } },
 		{ "<M-l>", "<cmd>TmuxNavigateRight<cr>", mode = { "n", "i", "t" } },
+		-- Same as Doom/tmux: <C-w>hjkl crosses into tmux panes at the edge.
+		{ "<C-w>h", "<cmd>TmuxNavigateLeft<cr>" },
+		{ "<C-w>j", "<cmd>TmuxNavigateDown<cr>" },
+		{ "<C-w>k", "<cmd>TmuxNavigateUp<cr>" },
+		{ "<C-w>l", "<cmd>TmuxNavigateRight<cr>" },
 	},
 }
